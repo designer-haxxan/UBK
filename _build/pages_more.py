@@ -1,6 +1,7 @@
 """Funding, Admissions, Apply, Application received, Student work, FAQ, Contact."""
 
 from core import t, img, page_hero, COURSES
+from whatsapp import wa_url, wa_button, guide_section, WA_NUMBER_DISPLAY, WA_NUMBER_INTL, WA_NUMBER_LOCAL
 from sections import pricing_section, skills_section, faq_cards_section, cta_wide, cta_trio, gallery_section
 
 
@@ -197,7 +198,7 @@ def apply():
               <li>{t('If accepted, choose your funding option and confirm your place.', 'منظوری کی صورت میں مالی آپشن منتخب کریں اور اپنی نشست کی تصدیق کریں۔')}</li>
             </ol>
             <div class="social-proof mt-4"><span class="proof-icon"><i class="bi bi-people-fill"></i></span><div><strong>1.5k+</strong>{t('satisfied Students', 'مطمئن طلبہ')}</div></div>
-            <p class="mt-3" style="font-size:.75rem">{t('Prefer WhatsApp? Message us at', 'واٹس ایپ پسند ہے؟ ہمیں پیغام بھیجیں')} <a href="https://wa.me/923000000000" class="text-blue fw-semibold" dir="ltr">+92 300 000 0000</a></p>
+            <p class="mt-3" style="font-size:.75rem">{t('Prefer WhatsApp? Message us at', 'واٹس ایپ پسند ہے؟ ہمیں پیغام بھیجیں')} <a href="{wa_url()}" target="_blank" rel="noopener noreferrer" data-wa="apply-aside" class="text-blue fw-semibold" dir="ltr">{WA_NUMBER_DISPLAY}</a></p>
           </aside>
         </div>
         <div class="col-lg-8">
@@ -473,8 +474,8 @@ def contact():
     req = t("This field is required", "یہ خانہ ضروری ہے")
     info = [
         (t("Address", "پتا"), t("UBK Campus, Lahore, Pakistan", "UBK کیمپس، لاہور، پاکستان")),
-        (t("Phone", "فون"), '<a href="tel:+923000000000" dir="ltr">+92 300 000 0000</a>'),
-        (t("WhatsApp", "واٹس ایپ"), '<a href="https://wa.me/923000000000" dir="ltr">+92 300 000 0000</a>'),
+        (t("Phone", "فون"), f'<a href="tel:+{WA_NUMBER_INTL}" dir="ltr">{WA_NUMBER_DISPLAY}</a> <span dir="ltr">({WA_NUMBER_LOCAL})</span>'),
+        (t("WhatsApp", "واٹس ایپ"), f'<a href="{wa_url()}" target="_blank" rel="noopener noreferrer" data-wa="contact-info" dir="ltr">{WA_NUMBER_DISPLAY}</a>'),
         (t("Email", "ای میل"), '<a href="mailto:info@ubk.edu.pk">info@ubk.edu.pk</a>'),
         (t("Visiting Hours", "ملاقات کے اوقات"), t("Monday – Saturday, 9:00 AM – 5:00 PM", "پیر تا ہفتہ، صبح 9 بجے – شام 5 بجے")),
     ]
@@ -493,6 +494,8 @@ def contact():
       </div>
     </div>
   </section>
+
+  {guide_section()}
 
   <section class="section bg-soft">
     <div class="container">
@@ -514,5 +517,116 @@ def contact():
   </section>
 
   {cta_trio("pt-5")}
+"""
+    return meta, body
+
+
+# ================================================================= CERTIFICATE CEREMONY 2026
+
+# Add more ceremony photos here: (file in assets/images, English caption, Urdu caption)
+CEREMONY_PHOTOS = [
+    ("ceremony-batch2.jpg", "Batch 2 graduates with their certificates", "بیچ 2 کے فارغ التحصیل طلبہ اپنے سرٹیفکیٹ کے ساتھ"),
+    ("ceremony-01.jpg", "The ceremony hall during the Farewell & Certificate Distribution Ceremony", "الوداعی و تقسیمِ اسناد تقریب کے دوران تقریب ہال"),
+    ("ceremony-02.jpg", "Guests welcomed with flowers", "پھولوں کے ساتھ مہمانوں کا استقبال"),
+    ("ceremony-03.jpg", "A warm floral welcome for our guest", "مہمان کے لیے پھولوں کے ساتھ پُرتپاک استقبال"),
+    ("ceremony-04.jpg", "Welcoming guests with a bouquet", "گلدستے کے ساتھ مہمانوں کا استقبال"),
+    ("ceremony-05.jpg", "Flowers presented at the ceremony", "تقریب میں گلدستہ پیش کیا جا رہا ہے"),
+    ("ceremony-06.jpg", "A graduate receiving his certificate", "ایک طالب علم اپنا سرٹیفکیٹ وصول کرتے ہوئے"),
+    ("ceremony-07.jpg", "Certificate of Completion presented on stage", "اسٹیج پر تکمیلی سرٹیفکیٹ پیش کیا جا رہا ہے"),
+    ("ceremony-08.jpg", "Certificate handover in front of the UBK backdrop", "UBK کے بیک ڈراپ کے سامنے سرٹیفکیٹ کی حوالگی"),
+    ("ceremony-09.jpg", "A graduate proudly showing his Certificate of Completion", "ایک طالب علم فخر سے اپنا تکمیلی سرٹیفکیٹ دکھاتے ہوئے"),
+    ("ceremony-10.jpg", "Graduate receiving his certificate", "طالب علم اپنا سرٹیفکیٹ وصول کرتے ہوئے"),
+    ("ceremony-11.jpg", "A graduate with a guest on the ceremony grounds", "تقریب کے میدان میں ایک طالب علم مہمان کے ساتھ"),
+    ("ceremony-12.jpg", "Graduates seated with their certificates", "فارغ التحصیل طلبہ اپنے سرٹیفکیٹ کے ساتھ بیٹھے ہوئے"),
+    ("ceremony-13.jpg", "Graduates attending the ceremony", "تقریب میں شریک طلبہ"),
+    ("ceremony-14.jpg", "Addressing the gathering from the podium", "ڈائس سے حاضرین سے خطاب"),
+    ("ceremony-15.jpg", "Graduates listening to the proceedings", "طلبہ تقریب کی کارروائی سنتے ہوئے"),
+    ("ceremony-16.jpg", "Graduates with a certificate outside the venue", "تقریب گاہ کے باہر طلبہ سرٹیفکیٹ کے ساتھ"),
+    ("ceremony-17.jpg", "Certificate of Appreciation being presented", "تعریفی سرٹیفکیٹ پیش کیا جا رہا ہے"),
+]
+
+
+def ceremony():
+    meta = (t("Certificate Distribution Ceremony 2026", "تقسیمِ اسناد کی تقریب 2026"),
+            t("Celebrating achievements, empowering minds and shaping tomorrow — photos from the UBK Certificate Distribution Ceremony, Batch 2, December 1, 2026.",
+              "کامیابیوں کا جشن، ذہنوں کی تقویت اور مستقبل کی تشکیل — UBK کی تقسیمِ اسناد کی تقریب (بیچ 2)، یکم دسمبر 2026 کی تصاویر۔"))
+    cells = "".join(f"""
+        <figure class="m-item" data-aos="fade-up" data-aos-delay="{(i % 3) * 90}">
+          <a class="g-item" href="{img(im)}" data-caption="{t(en, ur)}">
+            <img src="{img(im)}" alt="{t(en, ur)}" loading="lazy">
+            <span class="m-zoom"><i class="bi bi-arrows-angle-expand"></i></span>
+          </a>
+          <figcaption>{t(en, ur)}</figcaption>
+        </figure>""" for i, (im, en, ur) in enumerate(CEREMONY_PHOTOS))
+    pillars = [
+        ("bi-award", t("Celebrating Achievements", "کامیابیوں کا جشن"),
+         t("Recognising the dedication and hard work of every graduate who completed the programme.", "پروگرام مکمل کرنے والے ہر طالب علم کی لگن اور محنت کا اعتراف۔")),
+        ("bi-lightbulb", t("Empowering Minds", "ذہنوں کی تقویت"),
+         t("Practical digital skills that open the door to freelancing, employment and enterprise.", "عملی ڈیجیٹل مہارتیں جو فری لانسنگ، ملازمت اور کاروبار کے دروازے کھولتی ہیں۔")),
+        ("bi-rocket-takeoff", t("Shaping Tomorrow", "مستقبل کی تشکیل"),
+         t("A new generation of scholars ready for professional success and impactful leadership.", "علما کی نئی نسل جو پیشہ ورانہ کامیابی اور مؤثر قیادت کے لیے تیار ہے۔")),
+    ]
+    cards = "".join(f"""
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="{i * 110}">
+          <div class="pillar"><span class="ico"><i class="bi {ic}"></i></span><h3>{h}</h3><p>{p}</p></div>
+        </div>""" for i, (ic, h, p) in enumerate(pillars))
+    body = f"""
+  <section class="event-hero">
+    <img class="bg" src="{img('ceremony-batch2.jpg')}" alt="{t('Batch 2 graduates holding their certificates', 'بیچ 2 کے فارغ التحصیل طلبہ سرٹیفکیٹ کے ساتھ')}">
+    <div class="container position-relative">
+      <div class="breadcrumb-ubk fade-in-up"><a href="index.html">{t('Home', 'ہوم')}</a> / <a href="about.html#gallery">{t('Events', 'تقریبات')}</a> / {t('Ceremony 2026', 'تقریب 2026')}</div>
+      <span class="event-badge fade-in-up d-1"><i class="bi bi-calendar-event"></i> {t('December 1, 2026', 'یکم دسمبر 2026')}</span>
+      <h1 class="fade-in-up d-1">{t('Certificate Distribution<br>Ceremony 2026', 'تقسیمِ اسناد کی<br>تقریب 2026')}</h1>
+      <p class="tagline fade-in-up d-2">{t('Celebrating Achievements, Empowering Minds &amp; Shaping Tomorrow', 'کامیابیوں کا جشن، ذہنوں کی تقویت اور مستقبل کی تشکیل')}</p>
+      <div class="event-meta fade-in-up d-3">
+        <span><i class="bi bi-mortarboard"></i> {t('Batch 2', 'بیچ 2')}</span>
+        <span><i class="bi bi-geo-alt"></i> {t('UBK College of Advanced Studies, Jhang', 'UBK کالج آف ایڈوانسڈ اسٹڈیز، جھنگ')}</span>
+        <span><i class="bi bi-images"></i> {t(f'{len(CEREMONY_PHOTOS)} photos', f'{len(CEREMONY_PHOTOS)} تصاویر')}</span>
+      </div>
+      <div class="d-flex gap-3 flex-wrap mt-4 fade-in-up d-4">
+        <a href="#photos" class="btn-ubk btn-orange">{t('View the gallery', 'گیلری دیکھیں')} <i class="bi bi-arrow-down"></i></a>
+        <a href="apply.html" class="btn-ubk btn-outline-white">{t('Join the next batch', 'اگلے بیچ میں شامل ہوں')} <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pb-4">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="eyebrow">{t('About the event', 'تقریب کے بارے میں')}</span>
+          <h2 class="section-title">{t('A celebration of dedication and excellence', 'لگن اور کمالِ فن کا جشن')}</h2>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <p style="font-size:1rem">{t('A celebration of dedication, innovation, and academic excellence, recognizing the achievements of our talented students as they embark on their journey toward professional success, technological advancement, and impactful leadership.',
+                                       'لگن، جدت اور تعلیمی کمال کا جشن، جس میں ہمارے باصلاحیت طلبہ کی کامیابیوں کا اعتراف کیا گیا، جب وہ پیشہ ورانہ کامیابی، تکنیکی ترقی اور مؤثر قیادت کے سفر پر روانہ ہو رہے ہیں۔')}</p>
+        </div>
+      </div>
+      <div class="row g-3 mt-4">{cards}</div>
+    </div>
+  </section>
+
+  <section class="section" id="photos">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-aos="fade-up">{t('Ceremony<br>Gallery', 'تقریب کی<br>گیلری')}</h2>
+        <p class="section-lead" data-aos="fade-up" data-aos-delay="100">{t('Moments from the day our Batch 2 scholars received their certificates. Click any photo to view it full size.', 'اس دن کے لمحات جب بیچ 2 کے طلبہ نے اپنے سرٹیفکیٹ وصول کیے۔ کسی بھی تصویر پر کلک کر کے اسے بڑا دیکھیں۔')}</p>
+      </div>
+      <div class="gallery-grid masonry">{cells}</div>
+    </div>
+  </section>
+
+  <section class="contact-strip">
+    <div class="container">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-md-3"><i class="bi bi-whatsapp"></i><a href="{wa_url()}" target="_blank" rel="noopener noreferrer" data-wa="ceremony-strip" dir="ltr">{WA_NUMBER_DISPLAY}</a></div>
+        <div class="col-md-3"><i class="bi bi-envelope"></i><a href="mailto:admin@ubksds.com">admin@ubksds.com</a></div>
+        <div class="col-md-3"><i class="bi bi-globe2"></i><a href="https://www.ubksds.com" dir="ltr">www.ubksds.com</a></div>
+        <div class="col-md-3"><i class="bi bi-at"></i><span dir="ltr">@ubksds</span></div>
+      </div>
+    </div>
+  </section>
+
+  {cta_wide("pt-5")}
 """
     return meta, body

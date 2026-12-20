@@ -284,6 +284,29 @@
       }
     }
 
+    /* ---------- WhatsApp: chat bubble + click tracking ---------- */
+    var $waBubble = $("#waBubble"), waKey = "ubk_wa_bubble_seen";
+    var waSeen = function () { try { return sessionStorage.getItem(waKey); } catch (e) { return null; } };
+    var waRemember = function () { try { sessionStorage.setItem(waKey, "1"); } catch (e) {} };
+    var waHide = function () { $waBubble.removeClass("show"); waRemember(); };
+    if ($waBubble.length && !waSeen()) {
+      setTimeout(function () {
+        $waBubble.addClass("show");
+        setTimeout(waHide, 9000);
+      }, 3500);
+    }
+    $(".wa-bubble-close").on("click", function (e) { e.preventDefault(); e.stopPropagation(); waHide(); });
+
+    // Report every WhatsApp click to whichever analytics is on the page (none is required).
+    $(document).on("click", "[data-wa]", function () {
+      var d = { source: $(this).data("wa"), page: location.pathname, language: document.documentElement.lang };
+      if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "engagement", event_label: d.source, page_path: d.page, language: d.language });
+      else if (window.dataLayer && window.dataLayer.push) window.dataLayer.push({ event: "whatsapp_click", whatsapp_source: d.source, page_path: d.page, language: d.language });
+      if (typeof window.fbq === "function") window.fbq("trackCustom", "WhatsAppClick", d);
+      if (typeof window.plausible === "function") window.plausible("WhatsApp Click", { props: d });
+      document.dispatchEvent(new CustomEvent("ubk:whatsapp", { detail: d }));
+    });
+
     /* ---------- Gallery lightbox ---------- */
     var $items = $(".g-item");
     if ($items.length) {

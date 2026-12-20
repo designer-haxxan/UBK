@@ -3,7 +3,7 @@
 from core import t, img, page_hero
 from team import team_section
 from sections import (logos_strip, stats_band, tracks_grid, work_slider, scholars_section, skills_section,
-                      testimonials_section, pricing_section, faq_cards_section, cta_wide, cta_trio, gallery_section)
+                      testimonials_section, pricing_section, faq_cards_section, cta_wide, cta_trio, gallery_section, ceremony_teaser)
 
 
 # ================================================================= HOME
@@ -103,6 +103,7 @@ def home():
                     ('real-lab-side.jpg', t('Computer lab', 'کمپیوٹر لیب'), ''),
                     ('real-entry-test-2.jpg', t('Applicants during the entry test', 'داخلہ ٹیسٹ کے دوران امیدوار'), '')],
                    link=(t('See more photos', 'مزید تصاویر دیکھیں'), 'about.html#gallery'))}
+  {ceremony_teaser("pt-0")}
   {pricing_section()}
   {faq_cards_section("pt-0")}
   {cta_wide("pt-0")}

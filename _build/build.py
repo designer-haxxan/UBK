@@ -29,6 +29,7 @@ PAGES = {
     "application-received.html": pmo.received,
     "student-work.html": pmo.student_work,
     "faq.html": pmo.faq,
+    "ceremony-2026.html": pmo.ceremony,
     "contact.html": pmo.contact,
     "privacy-policy.html": pl.privacy,
     "terms.html": pl.terms,

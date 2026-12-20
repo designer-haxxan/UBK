@@ -4,6 +4,9 @@ Every piece of copy is written as t("English", "اردو") so both language
 versions stay side by side. build.py renders each page once per language.
 """
 
+import hashlib
+import os
+
 STATE = {"lang": "en", "page": "index.html"}
 
 
@@ -15,9 +18,22 @@ def is_ur():
     return STATE["lang"] == "ur"
 
 
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
 def asset(path):
-    """Path to a file under /assets, relative to the current language folder."""
-    return ("../" if is_ur() else "") + "assets/" + path
+    """Path to a file under /assets, relative to the current language folder.
+
+    CSS and JS get a content-hash query string so browsers fetch the new file after every change.
+    """
+    version = ""
+    if path.startswith(("css/", "js/")):
+        try:
+            with open(os.path.join(_ROOT, "assets", path), "rb") as f:
+                version = "?v=" + hashlib.md5(f.read()).hexdigest()[:8]
+        except OSError:
+            pass
+    return ("../" if is_ur() else "") + "assets/" + path + version
 
 
 def img(name):
@@ -152,6 +168,7 @@ def header():
 
 
 def footer():
+    from whatsapp import footer_connect, float_button, qr_modal  # lazy: whatsapp imports core
     learn = "".join(
         f'<li><a href="{f}">{t(en, ur)}</a></li>' for _, f, _, en, ur in
         [("", "courses.html", "", "Courses", "کورسز")] + COURSES
@@ -179,6 +196,7 @@ def footer():
             <div class="col-3"><h6>UBK</h6><ul>
               <li><a href="about.html">{t('About', 'تعارف')}</a></li>
               <li><a href="contact.html">{t('Contact', 'رابطہ')}</a></li>
+              <li><a href="ceremony-2026.html">{t('Ceremony 2026', 'تقریب 2026')}</a></li>
             </ul></div>
           </div>
         </div>
@@ -193,6 +211,7 @@ def footer():
           <a href="#" class="back-top js-top"><span class="pill">{t('Back To Top', 'اوپر جائیں')}</span><span class="circle"><i class="bi bi-arrow-up"></i></span></a>
         </div>
       </div>
+      {footer_connect()}
       <div class="footer-bottom">
         <span>{t('© 2026 UBK Skill Development Systems. All rights reserved.', '© 2026 UBK مہارت ترقیاتی نظام۔ جملہ حقوق محفوظ ہیں۔')}</span>
         <a href="privacy-policy.html">{t('Privacy Policy', 'پرائیویسی پالیسی')}</a>
@@ -200,6 +219,9 @@ def footer():
       </div>
     </div>
   </footer>
+
+  {float_button()}
+  {qr_modal()}
 
   <button class="to-top js-top" aria-label="{t('Back to top', 'اوپر جائیں')}">
     <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg>

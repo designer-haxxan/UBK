@@ -384,3 +384,24 @@ def gallery_section(title, lead, items, gid="", cls="", cols=4, link=None):
     </div>
   </section>
 """
+
+
+
+# ---------------------------------------------------------------- ceremony teaser (home)
+
+def ceremony_teaser(cls=""):
+    return f"""
+  <section class="section-sm {cls}">
+    <div class="container">
+      <a class="ceremony-teaser" href="ceremony-2026.html" data-aos="fade-up">
+        <img src="{img('ceremony-batch2.jpg')}" alt="{t('Batch 2 graduates holding their certificates', 'بیچ 2 کے فارغ التحصیل طلبہ سرٹیفکیٹ کے ساتھ')}" loading="lazy">
+        <div class="body">
+          <span class="event-badge"><i class="bi bi-calendar-event"></i> {t('December 1, 2026', 'یکم دسمبر 2026')}</span>
+          <h2>{t('Certificate Distribution Ceremony 2026', 'تقسیمِ اسناد کی تقریب 2026')}</h2>
+          <p>{t('Celebrating Achievements, Empowering Minds &amp; Shaping Tomorrow', 'کامیابیوں کا جشن، ذہنوں کی تقویت اور مستقبل کی تشکیل')}</p>
+          <span class="btn-ubk btn-white btn-sm-ubk">{t('View the gallery', 'گیلری دیکھیں')} <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+"""
