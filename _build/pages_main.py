@@ -56,7 +56,7 @@ def home():
               </div>
             </div>
             <div class="col-b" style="transition:transform .6s cubic-bezier(.22,1,.36,1)">
-              <div class="bento-img h-2 pop d-2"><img src="{img('real-meeting.jpg')}" alt="{t('Scholars at a UBK meeting', 'UBK کی میٹنگ میں علما')}"></div>
+              <div class="bento-img h-2 pop d-2"><img src="{img('ceremony-14.jpg')}" alt="{t('Addressing the gathering at the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں حاضرین سے خطاب')}"></div>
               <div class="bento-img h-3 overlay pop d-3"><img src="{img('real-lab-main.jpg')}" alt="{t('UBK main computer lab', 'UBK کی مرکزی کمپیوٹر لیب')}"><span class="label">{t('On-Campus Training', 'آن کیمپس تربیت')}</span></div>
             </div>
           </div>
@@ -98,7 +98,7 @@ def home():
                     ('real-group-batch.jpg', t('UBK scholars', 'UBK کے طلبہ'), 'wide'),
                     ('real-classroom.jpg', t('Lecture hall', 'لیکچر ہال'), ''),
                     ('real-entry-test-mentor.jpg', t('Entry test day', 'داخلہ ٹیسٹ کا دن'), ''),
-                    ('real-plantation.jpg', t('Tree plantation campaign', 'شجرکاری مہم'), ''),
+                    ('ceremony-12.jpg', t('Graduates with their certificates', 'طلبہ اپنے سرٹیفکیٹ کے ساتھ'), ''),
                     ('real-labour-day.jpg', t('Labour Day talk', 'یومِ مزدور پر خطاب'), ''),
                     ('real-lab-side.jpg', t('Computer lab', 'کمپیوٹر لیب'), ''),
                     ('real-entry-test-2.jpg', t('Applicants during the entry test', 'داخلہ ٹیسٹ کے دوران امیدوار'), '')],
@@ -191,7 +191,7 @@ def about():
                    [('real-group-outdoor.jpg', t('UBK scholars with their mentors', 'اساتذہ کے ساتھ UBK کے طلبہ'), 'big'),
                     ('real-plantation.jpg', t('Tree plantation campaign — Green Pakistan', 'شجرکاری مہم — سرسبز پاکستان'), 'wide'),
                     ('real-welcome-guest.jpg', t('Welcoming a guest', 'مہمان کا استقبال'), 'tall'),
-                    ('real-meeting.jpg', t('Meeting with partners', 'شراکت داروں کے ساتھ ملاقات'), 'tall'),
+                    ('ceremony-14.jpg', t('Addressing the gathering at the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں حاضرین سے خطاب'), 'tall'),
                     ('real-labour-day.jpg', t('Labour Day talk', 'یومِ مزدور پر خطاب'), 'wide'),
                     ('real-studio-visit.jpg', t('Guests visiting the media studio', 'میڈیا اسٹوڈیو کا دورہ'), ''),
                     ('real-guests-admission.jpg', t('Guests at the campus', 'کیمپس میں مہمان'), ''),

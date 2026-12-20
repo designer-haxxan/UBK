@@ -57,7 +57,7 @@ def tracks_grid(title=None, lead=None, view_all=False):
         ("graphic-design.html", "real-lab-small.jpg", t("Graphic Design", "گرافک ڈیزائن"),
          t("Design logos, social posts and brand material clients actually pay for.",
            "کلائنٹس کے لیے لوگو، سوشل میڈیا پوسٹس اور برانڈنگ مواد تیار کرنا سیکھیں۔")),
-        ("video-editing.html", "real-studio-visit-2.jpg", t("Video Editing", "ویڈیو ایڈیٹنگ"),
+        ("video-editing.html", "ceremony-15.jpg", t("Video Editing", "ویڈیو ایڈیٹنگ"),
          t("Cut, caption and colour video for creators, brands and campaigns.",
            "کریئیٹرز، برانڈز اور اشتہارات کے لیے ویڈیو ایڈٹ کرنا، کیپشن لگانا اور رنگ بہتر بنانا سیکھیں۔")),
     ]

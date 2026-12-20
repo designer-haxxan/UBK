@@ -449,7 +449,7 @@ def faq():
     body = f"""
   {page_hero(t('Questions', 'سوالات'), t('Everything you need to<br>know before you apply.', 'اپلائی کرنے سے پہلے<br>ضروری معلومات۔'),
              t('Browse by category or scroll through — if your question is not here, get in touch and we will answer it personally.', 'زمرے کے لحاظ سے دیکھیں یا نیچے اسکرول کریں — اگر آپ کا سوال یہاں نہیں تو ہم سے رابطہ کریں، ہم خود جواب دیں گے۔'),
-             'real-meeting.jpg', t('Scholars at a UBK meeting', 'UBK کی میٹنگ میں علما'))}
+             'ceremony-12.jpg', t('Graduates with their certificates', 'طلبہ اپنے سرٹیفکیٹ کے ساتھ'))}
   {faq_cards_section()}
 
   <section class="section pt-0">
