@@ -143,7 +143,7 @@ def scholars_section():
     <div class="container">
       <div class="row g-5 align-items-stretch">
         <div class="col-lg-6" data-aos="fade-right">
-          <div class="scholars-media"><img src="{img('real-group-outdoor.jpg')}" alt="{t('UBK scholars with their mentors', 'اساتذہ کے ساتھ UBK کے طلبہ')}" loading="lazy"></div>
+          <div class="scholars-media"><img src="{img('ceremony-13.jpg')}" alt="{t('Graduates attending the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں شریک طلبہ')}" loading="lazy"></div>
         </div>
         <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-left">
           <h2 class="section-title mb-4">{t('Built for Scholars,<br>Driven by Results', 'فضلا مدارس کے لیے،<br>عملی کامیابی کے ساتھ')}</h2>

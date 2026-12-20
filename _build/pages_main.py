@@ -188,7 +188,7 @@ def about():
 
   {gallery_section(t('Events &amp;<br>Community', 'تقریبات اور<br>کمیونٹی'),
                    t('Guest visits, campaigns and talks that bring our scholars and community together.', 'مہمانوں کے دورے، مہمات اور خطابات جو ہمارے طلبہ اور کمیونٹی کو جوڑتے ہیں۔'),
-                   [('real-group-outdoor.jpg', t('UBK scholars with their mentors', 'اساتذہ کے ساتھ UBK کے طلبہ'), 'big'),
+                   [('ceremony-batch2.jpg', t('Batch 2 graduates with their certificates', 'بیچ 2 کے فارغ التحصیل طلبہ اپنے سرٹیفکیٹ کے ساتھ'), 'big'),
                     ('real-plantation.jpg', t('Tree plantation campaign — Green Pakistan', 'شجرکاری مہم — سرسبز پاکستان'), 'wide'),
                     ('real-welcome-guest.jpg', t('Welcoming a guest', 'مہمان کا استقبال'), 'tall'),
                     ('ceremony-14.jpg', t('Addressing the gathering at the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں حاضرین سے خطاب'), 'tall'),

@@ -136,7 +136,7 @@ def admissions():
                    t('A look at the skills exercise — relaxed, outdoors and supervised by our mentors.', 'مہارتی مشق کی ایک جھلک — پُرسکون ماحول میں، کھلی فضا میں اور مینٹرز کی نگرانی میں۔'),
                    [('real-entry-test-1.jpg', t('Applicant completing the exercise', 'مشق مکمل کرتا امیدوار'), ''),
                     ('real-entry-test-2.jpg', t('Reviewing the questions', 'سوالات کا جائزہ'), ''),
-                    ('real-group-outdoor.jpg', t('Accepted scholars with mentors', 'منتخب طلبہ اساتذہ کے ساتھ'), '')],
+                    ('ceremony-13.jpg', t('Graduates attending the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں شریک طلبہ'), '')],
                    cls="pt-0", cols=3)}
   {skills_section("bg-soft")}
 
