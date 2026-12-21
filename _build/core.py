@@ -122,6 +122,7 @@ def head(title, description):
 
 
 def header():
+    from workshop import announcement_bar  # lazy: workshop imports core
     en_href = ("../" if is_ur() else "") + STATE["page"]
     ur_href = ("" if is_ur() else "ur/") + STATE["page"]
     dd_items = "".join(
@@ -129,6 +130,7 @@ def header():
         for _, f, ic, en, ur in COURSES
     )
     return f"""
+  {announcement_bar()}
   <header class="site-header">
     <nav class="navbar navbar-expand-lg">
       <div class="container">

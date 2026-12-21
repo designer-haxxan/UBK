@@ -284,6 +284,11 @@
       }
     }
 
+    /* ---------- Time-limited announcements (data-until="YYYY-MM-DD", Pakistan time) ---------- */
+    $("[data-until]").each(function () {
+      if (Date.now() > Date.parse($(this).data("until") + "T23:59:59+05:00")) $(this).remove();
+    });
+
     /* ---------- WhatsApp: chat bubble + click tracking ---------- */
     var $waBubble = $("#waBubble"), waKey = "ubk_wa_bubble_seen";
     var waSeen = function () { try { return sessionStorage.getItem(waKey); } catch (e) { return null; } };

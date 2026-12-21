@@ -17,9 +17,9 @@ WA_MESSAGE = ("Assalamu Alaikum! I would like to receive information about UBK C
               "workshops. Kindly guide me. JazakAllah Khair.")
 
 
-def wa_url(with_message=True):
+def wa_url(with_message=True, message=None):
     base = f"https://wa.me/{WA_NUMBER_INTL}"
-    return f"{base}?text={quote(WA_MESSAGE, safe='')}" if with_message else base
+    return f"{base}?text={quote(message or WA_MESSAGE, safe='')}" if with_message else base
 
 
 WA_ICON = '<i class="bi bi-whatsapp"></i>'

@@ -2,6 +2,7 @@
 
 from core import t, img, page_hero
 from team import team_section
+from workshop import workshop_section
 from sections import (logos_strip, stats_band, tracks_grid, work_slider, scholars_section, skills_section,
                       testimonials_section, pricing_section, faq_cards_section, cta_wide, cta_trio, gallery_section, ceremony_teaser)
 
@@ -65,6 +66,7 @@ def home():
     </div>
   </section>
 
+  {workshop_section()}
   {logos_strip()}
 
   <section class="section pb-4">
