@@ -10,6 +10,28 @@ import os
 STATE = {"lang": "en", "page": "index.html"}
 
 
+META_PIXEL_ID = "1524443173126219"
+
+# Meta (Facebook) Pixel - exactly as supplied by Meta; loaded on every page.
+META_PIXEL_HEAD = """<!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '""" + META_PIXEL_ID + """');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->"""
+
+META_PIXEL_NOSCRIPT = ('<noscript><img height="1" width="1" style="display:none" '
+                       'src="https://www.facebook.com/tr?id=' + META_PIXEL_ID + '&ev=PageView&noscript=1" alt=""/></noscript>')
+
+
 def t(en, ur):
     return ur if STATE["lang"] == "ur" else en
 
@@ -114,8 +136,10 @@ def head(title, description):
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
   <link rel="stylesheet" href="{asset('css/style.css')}">
+  {META_PIXEL_HEAD}
 </head>
 <body>
+  {META_PIXEL_NOSCRIPT}
   <div class="preloader" aria-hidden="true"><div class="text-center"><span class="cap d-inline-block" style="color:#1b2596">{LOGO_SVG}</span><div class="bar mx-auto"></div></div></div>
   <div class="scroll-progress"></div>
 """

@@ -267,6 +267,7 @@
     /* ---------- Application received: confetti + reference ---------- */
     var $ref = $(".js-ref");
     if ($ref.length) {
+      if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: "application_submitted" });
       var ref = "UBK-2027-" + Math.floor(10000 + Math.random() * 89999);
       $ref.text(ref);
       if (!reduceMotion) {
@@ -307,7 +308,7 @@
       var d = { source: $(this).data("wa"), page: location.pathname, language: document.documentElement.lang };
       if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "engagement", event_label: d.source, page_path: d.page, language: d.language });
       else if (window.dataLayer && window.dataLayer.push) window.dataLayer.push({ event: "whatsapp_click", whatsapp_source: d.source, page_path: d.page, language: d.language });
-      if (typeof window.fbq === "function") window.fbq("trackCustom", "WhatsAppClick", d);
+      if (typeof window.fbq === "function") { window.fbq("track", "Contact", { content_name: d.source }); window.fbq("trackCustom", "WhatsAppClick", d); }
       if (typeof window.plausible === "function") window.plausible("WhatsApp Click", { props: d });
       document.dispatchEvent(new CustomEvent("ubk:whatsapp", { detail: d }));
     });

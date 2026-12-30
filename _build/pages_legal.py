@@ -39,9 +39,9 @@ def privacy():
         (t("6. Your Rights", "6۔ آپ کے حقوق"), [
             t(f"You may request access to, correction of, or deletion of your personal data at any time by contacting us at {email}. We will respond to your request within thirty working days.",
               f"آپ کسی بھی وقت {email} پر رابطہ کر کے اپنے ذاتی ڈیٹا تک رسائی، اس کی درستی یا حذف کرنے کی درخواست کر سکتے ہیں۔ ہم تیس کاروباری دنوں میں جواب دیں گے۔")]),
-        (t("7. Cookies", "7۔ کوکیز"), [
-            t("Our website uses essential cookies to ensure basic functionality. We do not use advertising or tracking cookies. You may disable cookies in your browser settings, though some features may not work as intended.",
-              "ہماری ویب سائٹ بنیادی کارکردگی کے لیے ضروری کوکیز استعمال کرتی ہے۔ ہم اشتہاری یا ٹریکنگ کوکیز استعمال نہیں کرتے۔ آپ براؤزر کی سیٹنگز میں کوکیز بند کر سکتے ہیں، البتہ کچھ فیچرز متاثر ہو سکتے ہیں۔")]),
+        (t("7. Cookies and Advertising Pixel", "7۔ کوکیز اور اشتہاری پکسل"), [
+            t("Our website uses essential cookies to ensure basic functionality. We also use the Meta (Facebook) Pixel to measure the performance of our advertising and to show relevant ads. The pixel may set cookies and send information such as the pages you visit and the buttons you click to Meta. You can disable cookies in your browser settings or manage ads in your Facebook ad preferences, though some features may not work as intended.",
+              "ہماری ویب سائٹ بنیادی کارکردگی کے لیے ضروری کوکیز استعمال کرتی ہے۔ ہم اپنی اشتہاری مہمات کی کارکردگی جانچنے اور متعلقہ اشتہارات دکھانے کے لیے میٹا (فیس بک) پکسل بھی استعمال کرتے ہیں۔ یہ پکسل کوکیز لگا سکتا ہے اور آپ کے دیکھے گئے صفحات اور کلکس جیسی معلومات میٹا کو بھیج سکتا ہے۔ آپ اپنے براؤزر کی سیٹنگز میں کوکیز بند کر سکتے ہیں یا فیس بک کی اشتہاری ترجیحات میں اشتہارات کو منظم کر سکتے ہیں، البتہ کچھ فیچرز متاثر ہو سکتے ہیں۔")]),
         (t("8. Changes to This Policy", "8۔ پالیسی میں تبدیلیاں"), [
             t('We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised "Last updated" date. Continued use of our website after changes constitutes acceptance of the updated policy.',
               'ہم وقتاً فوقتاً اس پالیسی میں ترمیم کر سکتے ہیں۔ تمام تبدیلیاں نئی "آخری تازہ کاری" کی تاریخ کے ساتھ اسی صفحے پر شائع ہوں گی۔ تبدیلی کے بعد ویب سائٹ کا استعمال جاری رکھنا نئی پالیسی کی قبولیت سمجھا جائے گا۔')]),
@@ -49,7 +49,7 @@ def privacy():
             t(f"If you have any questions about this Privacy Policy, please contact us at {email} or visit our campus in Lahore.",
               f"اس پالیسی کے بارے میں کسی بھی سوال کے لیے {email} پر رابطہ کریں یا لاہور میں ہمارے کیمپس تشریف لائیں۔")]),
     ]
-    body = page_hero(t("Legal", "قانونی"), t("Privacy Policy", "پرائیویسی پالیسی"), t("Last updated: 1 August 2026", "آخری تازہ کاری: 1 اگست 2026"),
+    body = page_hero(t("Legal", "قانونی"), t("Privacy Policy", "پرائیویسی پالیسی"), t("Last updated: 30 December 2026", "آخری تازہ کاری: 30 دسمبر 2026"),
                      "real-lab-side.jpg", t("UBK computer lab", "UBK کمپیوٹر لیب")) + _legal(s)
     return meta, body
 
