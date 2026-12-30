@@ -108,11 +108,16 @@ def admissions():
 
     row1 = "".join(f'<div class="col-md-4">{card(i, h, p, i * 100)}</div>' for i, (h, p) in enumerate(steps[:3]))
     row2 = "".join(f'<div class="col-md-4">{card(i + 3, h, p, i * 100)}</div>' for i, (h, p) in enumerate(steps[3:]))
+    cc_msg = ("Assalamu Alaikum! I would like to register for the Career Counselling Workshop "
+              "(15 January to 24 January). Kindly guide me. JazakAllah Khair.")
+    cc_status = (f'<a href="{wa_url(message=cc_msg)}" target="_blank" rel="noopener noreferrer" data-wa="career-workshop" class="text-blue">'
+                 + t("Contact us to register", "رجسٹریشن کے لیے رابطہ کریں") + '</a>')
     intakes = [
-        (t("Winter 2027", "سرما 2027"), t("January 6 – March 28", "6 جنوری – 28 مارچ"), t("Applications open Nov 24", "درخواستیں 24 نومبر سے")),
-        (t("Spring 2027", "بہار 2027"), t("April 7 – June 27", "7 اپریل – 27 جون"), t("Applications open Feb 24", "درخواستیں 24 فروری سے")),
-        (t("Summer 2027", "گرما 2027"), t("July 7 – September 26", "7 جولائی – 26 ستمبر"), t("Applications open May 26", "درخواستیں 26 مئی سے")),
-        (t("Autumn 2027", "خزاں 2027"), t("October 6 – December 19", "6 اکتوبر – 19 دسمبر"), t("Applications open Aug 25", "درخواستیں 25 اگست سے")),
+        (t("Winter 2027", "سرما 2027"), t("January 6 – March", "6 جنوری – مارچ"), t("Applications open November", "درخواستیں نومبر سے")),
+        (t("Career Counselling Workshop", "کیریئر کونسلنگ ورکشاپ"), t("15 January – 24 January 2027", "15 جنوری – 24 جنوری 2027"), cc_status),
+        (t("Spring 2027", "بہار 2027"), t("April – June", "اپریل – جون"), t("Applications open February", "درخواستیں فروری سے")),
+        (t("Summer 2027", "گرما 2027"), t("July – September", "جولائی – ستمبر"), t("Applications open May", "درخواستیں مئی سے")),
+        (t("Autumn 2027", "خزاں 2027"), t("October – December", "اکتوبر – دسمبر"), t("Applications open August", "درخواستیں اگست سے")),
     ]
     trs = "".join(f'<tr><td>{a}</td><td>{b}</td><td>{"<span class=status-dot></span>" if i == 0 else ""}{c}</td></tr>' for i, (a, b, c) in enumerate(intakes))
     body = f"""
