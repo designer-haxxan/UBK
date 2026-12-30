@@ -46,8 +46,8 @@ def privacy():
             t('We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised "Last updated" date. Continued use of our website after changes constitutes acceptance of the updated policy.',
               'ہم وقتاً فوقتاً اس پالیسی میں ترمیم کر سکتے ہیں۔ تمام تبدیلیاں نئی "آخری تازہ کاری" کی تاریخ کے ساتھ اسی صفحے پر شائع ہوں گی۔ تبدیلی کے بعد ویب سائٹ کا استعمال جاری رکھنا نئی پالیسی کی قبولیت سمجھا جائے گا۔')]),
         (t("9. Contact", "9۔ رابطہ"), [
-            t(f"If you have any questions about this Privacy Policy, please contact us at {email} or visit our campus in Lahore.",
-              f"اس پالیسی کے بارے میں کسی بھی سوال کے لیے {email} پر رابطہ کریں یا لاہور میں ہمارے کیمپس تشریف لائیں۔")]),
+            t(f"If you have any questions about this Privacy Policy, please contact us at {email} or visit our campus on Chiniot Road, Jhang.",
+              f"اس پالیسی کے بارے میں کسی بھی سوال کے لیے {email} پر رابطہ کریں یا چنیوٹ روڈ، جھنگ پر ہمارے کیمپس تشریف لائیں۔")]),
     ]
     body = page_hero(t("Legal", "قانونی"), t("Privacy Policy", "پرائیویسی پالیسی"), t("Last updated: 30 December 2026", "آخری تازہ کاری: 30 دسمبر 2026"),
                      "real-lab-side.jpg", t("UBK computer lab", "UBK کمپیوٹر لیب")) + _legal(s)

@@ -393,8 +393,8 @@ FAQ_GROUPS = [
     ]),
     ("studying", ("Studying at UBK", "UBK میں تعلیم"), [
         ("Where are classes held?", "کلاسیں کہاں ہوتی ہیں؟",
-         "At the UBK campus in Lahore, with some sessions available online.",
-         "لاہور میں UBK کیمپس میں، جبکہ کچھ سیشنز آن لائن بھی دستیاب ہیں۔"),
+         "At the UBK campus on Chiniot Road, Jhang, with some sessions available online.",
+         "چنیوٹ روڈ، جھنگ میں UBK کیمپس میں، جبکہ کچھ سیشنز آن لائن بھی دستیاب ہیں۔"),
         ("What are the class timings?", "کلاس کے اوقات کیا ہیں؟",
          "Morning and evening batches run Monday to Saturday so you can study alongside other commitments.",
          "صبح اور شام کے بیچ پیر سے ہفتہ تک ہوتے ہیں تاکہ آپ دوسری مصروفیات کے ساتھ پڑھ سکیں۔"),
@@ -470,10 +470,10 @@ def faq():
 
 def contact():
     meta = (t("Contact", "رابطہ"),
-            t("Visit the UBK campus in Lahore, call us or send a message.", "لاہور میں UBK کیمپس آئیں، کال کریں یا پیغام بھیجیں۔"))
+            t("Visit the UBK campus on Chiniot Road, Jhang, call us or send a message.", "چنیوٹ روڈ، جھنگ پر UBK کیمپس آئیں، کال کریں یا پیغام بھیجیں۔"))
     req = t("This field is required", "یہ خانہ ضروری ہے")
     info = [
-        (t("Address", "پتا"), t("UBK Campus, Lahore, Pakistan", "UBK کیمپس، لاہور، پاکستان")),
+        (t("Address", "پتا"), t("UBK College of Advanced Studies, Chiniot Road, Jhang, Pakistan", "UBK کالج آف ایڈوانسڈ اسٹڈیز، چنیوٹ روڈ، جھنگ، پاکستان")),
         (t("Phone", "فون"), f'<a href="tel:+{WA_NUMBER_INTL}" dir="ltr">{WA_NUMBER_DISPLAY}</a> <span dir="ltr">({WA_NUMBER_LOCAL})</span>'),
         (t("WhatsApp", "واٹس ایپ"), f'<a href="{wa_url()}" target="_blank" rel="noopener noreferrer" data-wa="contact-info" dir="ltr">{WA_NUMBER_DISPLAY}</a>'),
         (t("Email", "ای میل"), '<a href="mailto:admin@ubksds.com">admin@ubksds.com</a>'),
@@ -483,7 +483,7 @@ def contact():
     opts = "".join(f"<option>{t(en, ur)}</option>" for _, _, _, en, ur in COURSES)
     body = f"""
   {page_hero(t('Contact', 'رابطہ'), t('Come and see<br>the campus.', 'تشریف لائیں اور<br>کیمپس دیکھیں۔'),
-             t('We are in Lahore and our doors are open — drop by, call ahead, or send us a message.', 'ہم لاہور میں ہیں اور ہمارے دروازے کھلے ہیں — تشریف لائیں، پہلے کال کریں یا ہمیں پیغام بھیجیں۔'),
+             t('We are on Chiniot Road, Jhang and our doors are open — drop by, call ahead, or send us a message.', 'ہم چنیوٹ روڈ، جھنگ میں ہیں اور ہمارے دروازے کھلے ہیں — تشریف لائیں، پہلے کال کریں یا ہمیں پیغام بھیجیں۔'),
              'real-welcome-guest.jpg', t('Welcoming a guest at the UBK campus', 'UBK کیمپس میں مہمان کا استقبال'))}
 
   <section class="section">
