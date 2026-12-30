@@ -10,7 +10,7 @@ import sys
 import segno
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from whatsapp import wa_url  # noqa: E402  (core import is harmless: no pages are built)
+from whatsapp import wa_url, WA_NUMBER_DISPLAY  # noqa: E402  (core import is harmless: no pages are built)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "images", "whatsapp-qr.svg")
@@ -56,7 +56,7 @@ def build():
     box = logo + 2 * pad
     scale = logo / 16
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size * 10}" height="{size * 10}" shape-rendering="crispEdges" role="img" aria-label="WhatsApp QR code">
-<title>WhatsApp: +92 316 7030890</title>
+<title>WhatsApp: {WA_NUMBER_DISPLAY}</title>
 <rect width="{size}" height="{size}" fill="#fff"/>
 <path fill="{DARK}" d="{''.join(d)}"/>
 <rect x="{cx - box / 2:.2f}" y="{cy - box / 2:.2f}" width="{box:.2f}" height="{box:.2f}" rx="{box * 0.22:.2f}" fill="#fff" shape-rendering="geometricPrecision"/>

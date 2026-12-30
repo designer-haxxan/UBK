@@ -8,9 +8,9 @@ from urllib.parse import quote
 
 from core import t, img
 
-WA_NUMBER_INTL = "923167030890"
-WA_NUMBER_DISPLAY = "+92 316 7030890"
-WA_NUMBER_LOCAL = "0316 7030890"
+WA_NUMBER_INTL = "923167030892"
+WA_NUMBER_DISPLAY = "+92 316 7030892"
+WA_NUMBER_LOCAL = "0316 7030892"
 
 WA_MESSAGE = ("Assalamu Alaikum! I would like to receive information about UBK College of Advanced "
               "Studies, Jhang, including admissions, IT courses, free training programs, and upcoming "

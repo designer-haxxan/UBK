@@ -49,7 +49,7 @@ def asset(path):
     CSS and JS get a content-hash query string so browsers fetch the new file after every change.
     """
     version = ""
-    if path.startswith(("css/", "js/")):
+    if path.startswith(("css/", "js/")) or path.endswith("whatsapp-qr.svg"):
         try:
             with open(os.path.join(_ROOT, "assets", path), "rb") as f:
                 version = "?v=" + hashlib.md5(f.read()).hexdigest()[:8]

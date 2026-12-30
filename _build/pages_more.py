@@ -476,7 +476,7 @@ def contact():
         (t("Address", "پتا"), t("UBK Campus, Lahore, Pakistan", "UBK کیمپس، لاہور، پاکستان")),
         (t("Phone", "فون"), f'<a href="tel:+{WA_NUMBER_INTL}" dir="ltr">{WA_NUMBER_DISPLAY}</a> <span dir="ltr">({WA_NUMBER_LOCAL})</span>'),
         (t("WhatsApp", "واٹس ایپ"), f'<a href="{wa_url()}" target="_blank" rel="noopener noreferrer" data-wa="contact-info" dir="ltr">{WA_NUMBER_DISPLAY}</a>'),
-        (t("Email", "ای میل"), '<a href="mailto:info@ubk.edu.pk">info@ubk.edu.pk</a>'),
+        (t("Email", "ای میل"), '<a href="mailto:admin@ubksds.com">admin@ubksds.com</a>'),
         (t("Visiting Hours", "ملاقات کے اوقات"), t("Monday – Saturday, 9:00 AM – 5:00 PM", "پیر تا ہفتہ، صبح 9 بجے – شام 5 بجے")),
     ]
     rows = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in info)

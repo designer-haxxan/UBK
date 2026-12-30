@@ -13,7 +13,7 @@ def _legal(sections):
 def privacy():
     meta = (t("Privacy Policy", "پرائیویسی پالیسی"),
             t("How UBK collects, uses and protects your personal information.", "UBK آپ کی ذاتی معلومات کیسے جمع، استعمال اور محفوظ کرتا ہے۔"))
-    email = '<a href="mailto:info@ubk.edu.pk">info@ubk.edu.pk</a>'
+    email = '<a href="mailto:admin@ubksds.com">admin@ubksds.com</a>'
     s = [
         (t("1. Introduction", "1۔ تعارف"), [
             t('Ummah Bridge for Knowledge ("UBK", "we", "us") is committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data.',
