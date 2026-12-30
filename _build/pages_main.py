@@ -164,7 +164,7 @@ def about():
   <section class="section bg-soft">
     <div class="container">
       <div class="row g-5 align-items-start">
-        <div class="col-lg-6" data-aos="fade-right"><div class="teach-media"><img src="{img('real-studio-visit.jpg')}" alt="{t('Instructor explaining the media studio to guests', 'میڈیا اسٹوڈیو کی وضاحت کرتے ہوئے انسٹرکٹر')}" loading="lazy"></div></div>
+        <div class="col-lg-6" data-aos="fade-right"><div class="teach-media"><img src="{img('real-entry-test-mentor.jpg')}" alt="{t('Mentor checking an applicant’s entry test', 'مینٹر امیدوار کا داخلہ ٹیسٹ دیکھتے ہوئے')}" loading="lazy"></div></div>
         <div class="col-lg-6" data-aos="fade-left">
           <h2 class="section-title mb-4">{t('How We Teach', 'ہمارا طریقۂ تدریس')}</h2>
           <div class="ubk-acc bullets">{acc}</div>
@@ -195,7 +195,7 @@ def about():
                     ('real-welcome-guest.jpg', t('Welcoming a guest', 'مہمان کا استقبال'), 'tall'),
                     ('ceremony-14.jpg', t('Addressing the gathering at the certificate ceremony', 'تقسیمِ اسناد کی تقریب میں حاضرین سے خطاب'), 'tall'),
                     ('real-labour-day.jpg', t('Labour Day talk', 'یومِ مزدور پر خطاب'), 'wide'),
-                    ('real-studio-visit.jpg', t('Guests visiting the media studio', 'میڈیا اسٹوڈیو کا دورہ'), ''),
+                    ('ceremony-06.jpg', t('A graduate receiving his certificate', 'ایک طالب علم اپنا سرٹیفکیٹ وصول کرتے ہوئے'), ''),
                     ('real-guests-admission.jpg', t('Guests at the campus', 'کیمپس میں مہمان'), ''),
                     ('real-studio-visit-2.jpg', t('Studio tour', 'اسٹوڈیو کا معائنہ'), 'wide')],
                    gid="gallery")}
