@@ -1,6 +1,6 @@
 """Funding, Admissions, Apply, Application received, Student work, FAQ, Contact."""
 
-from core import t, img, page_hero, COURSES
+from core import t, bi, img, page_hero, COURSES
 from whatsapp import wa_url, wa_button, guide_section, WA_NUMBER_DISPLAY, WA_NUMBER_INTL, WA_NUMBER_LOCAL
 from sections import pricing_section, skills_section, faq_cards_section, cta_wide, cta_trio, gallery_section
 
@@ -203,20 +203,20 @@ def apply():
         </div>
         <div class="col-lg-8">
           <form class="form-ubk js-apply-form" action="application-received.html" novalidate data-aos="fade-up">
-            <div class="group-title">{t('About you', 'آپ کے بارے میں')}</div>
-            {field('full_name', t('Full name', 'پورا نام'), t('Enter your full name', 'اپنا پورا نام لکھیں'), hint=t('As it appears on your national ID', 'جیسا شناختی کارڈ پر درج ہے'))}
-            {field('father_name', t("Father's name", 'والد کا نام'), t("Enter your father's name", 'والد کا نام لکھیں'))}
-            {field('dob', t('Date of birth', 'تاریخِ پیدائش'), 'DD / MM / YYYY', typ='date')}
-            {field('city', t('City', 'شہر'), t('Your current city', 'آپ کا موجودہ شہر'))}
-            {field('phone', t('Phone number', 'فون نمبر'), '+92 3XX XXX XXXX', typ='tel', hint=t('We may call to confirm your interview slot', 'انٹرویو کا وقت طے کرنے کے لیے ہم کال کر سکتے ہیں'), msg=t('Enter a valid phone number', 'درست فون نمبر درج کریں'))}
-            {field('whatsapp', t('WhatsApp number', 'واٹس ایپ نمبر'), '+92 3XX XXX XXXX', typ='tel', hint=t('If different from phone number', 'اگر فون نمبر سے مختلف ہو'), required=False)}
-            {field('email', t('Email address', 'ای میل ایڈریس'), 'you@example.com', typ='email', hint=t('We will send your outcome to this address', 'نتیجہ اسی ای میل پر بھیجا جائے گا'), msg=t('Enter a valid email address', 'درست ای میل درج کریں'))}
+            <div class="group-title">{bi('About you', 'آپ کے بارے میں')}</div>
+            {field('full_name', bi('Full name', 'پورا نام'), t('Enter your full name', 'اپنا پورا نام لکھیں'), hint=t('As it appears on your national ID', 'جیسا شناختی کارڈ پر درج ہے'))}
+            {field('father_name', bi("Father's name", 'والد کا نام'), t("Enter your father's name", 'والد کا نام لکھیں'))}
+            {field('dob', bi('Date of birth', 'تاریخِ پیدائش'), 'DD / MM / YYYY', typ='date')}
+            {field('city', bi('City', 'شہر'), t('Your current city', 'آپ کا موجودہ شہر'))}
+            {field('phone', bi('Phone number', 'فون نمبر'), '+92 3XX XXX XXXX', typ='tel', hint=t('We may call to confirm your interview slot', 'انٹرویو کا وقت طے کرنے کے لیے ہم کال کر سکتے ہیں'), msg=t('Enter a valid phone number', 'درست فون نمبر درج کریں'))}
+            {field('whatsapp', bi('WhatsApp number', 'واٹس ایپ نمبر'), '+92 3XX XXX XXXX', typ='tel', hint=t('If different from phone number', 'اگر فون نمبر سے مختلف ہو'), required=False)}
+            {field('email', bi('Email address', 'ای میل ایڈریس'), 'you@example.com', typ='email', hint=t('We will send your outcome to this address', 'نتیجہ اسی ای میل پر بھیجا جائے گا'), msg=t('Enter a valid email address', 'درست ای میل درج کریں'))}
 
-            <div class="group-title">{t('Your background', 'آپ کا تعلیمی پس منظر')}</div>
-            {field('madrasa', t('Madrasa or institution name', 'مدرسہ یا ادارے کا نام'), t('Name of your school or madrasa', 'اپنے مدرسے یا ادارے کا نام'))}
-            {field('year', t('Year completed', 'فراغت کا سال'), t('e.g. 2024', 'مثلاً 2024'), typ='number')}
+            <div class="group-title">{bi('Your background', 'آپ کا تعلیمی پس منظر')}</div>
+            {field('madrasa', bi('Madrasa or institution name', 'مدرسہ یا ادارے کا نام'), t('Name of your school or madrasa', 'اپنے مدرسے یا ادارے کا نام'))}
+            {field('year', bi('Year completed', 'فراغت کا سال'), t('e.g. 2024', 'مثلاً 2024'), typ='number')}
             <div class="field">
-              <label for="level">{t('Level of computer experience', 'کمپیوٹر کا تجربہ')}</label>
+              <label for="level">{bi('Level of computer experience', 'کمپیوٹر کا تجربہ')}</label>
               <select class="form-select" id="level" name="level" required>
                 <option value="">{t('Select your level', 'اپنا درجہ منتخب کریں')}</option>
                 <option>{t('None — complete beginner', 'بالکل نہیں — مکمل نیا')}</option>
@@ -228,7 +228,7 @@ def apply():
               <div class="invalid-msg">{req}</div>
             </div>
             <div class="field">
-              <span class="label">{t('Do you own or have access to a laptop?', 'کیا آپ کے پاس لیپ ٹاپ ہے یا اس تک رسائی ہے؟')}</span>
+              <span class="label">{bi('Do you own or have access to a laptop?', 'کیا آپ کے پاس لیپ ٹاپ ہے یا اس تک رسائی ہے؟')}</span>
               <div class="form-check"><input class="form-check-input" type="radio" name="laptop" id="lp1" value="yes" required><label class="form-check-label" for="lp1">{t('Yes', 'ہاں')}</label></div>
               <div class="form-check"><input class="form-check-input" type="radio" name="laptop" id="lp2" value="no"><label class="form-check-label" for="lp2">{t('No', 'نہیں')}</label></div>
               <div class="form-check"><input class="form-check-input" type="radio" name="laptop" id="lp3" value="arrange"><label class="form-check-label" for="lp3">{t('Not sure — I can arrange one', 'یقین نہیں — انتظام کر سکتا ہوں')}</label></div>
@@ -237,20 +237,20 @@ def apply():
             </div>
 
             <div class="field">
-              <span class="label">{t('Which track', 'کون سا کورس')}</span>
+              <span class="label">{bi('Which track', 'کون سا کورس')}</span>
               <p class="hint mb-3" style="margin-top:-4px">{t('Select the track you want to study. You can change this before the intake starts.', 'وہ کورس منتخب کریں جو آپ پڑھنا چاہتے ہیں۔ بیچ شروع ہونے سے پہلے اسے بدلا جا سکتا ہے۔')}</p>
               <div class="track-options">{tracks}</div>
             </div>
 
             <div class="field">
-              <span class="label">{t('How you plan to pay', 'ادائیگی کا طریقہ')}</span>
+              <span class="label">{bi('How you plan to pay', 'ادائیگی کا طریقہ')}</span>
               <p class="hint mb-3" style="margin-top:-4px">{t('You can explore all options on the', 'تمام آپشنز کی تفصیل')} <a href="funding.html" class="text-blue">{t('Funding page', 'مالی سہولت کے صفحے')}</a>{t('. This helps us prepare the right paperwork.', ' پر دیکھیں۔ اس سے ہمیں درست کاغذات تیار کرنے میں مدد ملتی ہے۔')}</p>
               <div class="pay-options">{pays}</div>
             </div>
 
-            <div class="group-title mt-4">{t('Anything else', 'مزید کچھ')}</div>
+            <div class="group-title mt-4">{bi('Anything else', 'مزید کچھ')}</div>
             <div class="field">
-              <label for="notes">{t('Is there anything else you would like us to know?', 'کیا آپ ہمیں کچھ اور بتانا چاہیں گے؟')}</label>
+              <label for="notes">{bi('Is there anything else you would like us to know?', 'کیا آپ ہمیں کچھ اور بتانا چاہیں گے؟')}</label>
               <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="{t('Optional — tell us about your goals, circumstances or questions', 'اختیاری — اپنے اہداف، حالات یا سوالات کے بارے میں بتائیں')}"></textarea>
               <div class="hint">{t('This field is optional', 'یہ خانہ اختیاری ہے')}</div>
             </div>

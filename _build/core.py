@@ -36,6 +36,13 @@ def t(en, ur):
     return ur if STATE["lang"] == "ur" else en
 
 
+def bi(en, ur):
+    """Bilingual label: Urdu only on the Urdu page; English + Urdu side by side on the English page."""
+    if STATE["lang"] == "ur":
+        return ur
+    return f'{en} <span class="ur-label" lang="ur" dir="rtl">{ur}</span>'
+
+
 def is_ur():
     return STATE["lang"] == "ur"
 

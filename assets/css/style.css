@@ -910,3 +910,7 @@ html[dir="rtl"] .announce-text .bi { display: inline-block; transform: scaleX(-1
 .workshop-date strong { display: block; font-family: "Schibsted Grotesk", sans-serif; font-size: 1.9rem; line-height: 1.05; }
 .workshop-date span { display: block; font-size: .78rem; font-weight: 700; color: var(--ubk-orange); }
 @media (max-width: 767.98px) { .workshop-box { grid-template-columns: 1fr; } .workshop-media { min-height: 220px; order: -1; } .workshop-body .btn-wa, .workshop-body .btn-ubk { width: 100%; justify-content: center; } }
+
+/* Urdu shown beside English form labels */
+.ur-label { font-family: "Noto Naskh Arabic", "Baloo Bhaijaan 2", serif; font-weight: 600; font-size: 1.08em; color: var(--ubk-orange); margin-inline-start: .55em; unicode-bidi: isolate; }
+.form-ubk .group-title .ur-label, .form-ubk .label .ur-label, .form-ubk label .ur-label { line-height: 1; }
